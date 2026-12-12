@@ -1,0 +1,16 @@
+{
+  "name": "taskdash",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:local": "wrangler d1 execute taskdash --local --file=schema.sql",
+    "db:remote": "wrangler d1 execute taskdash --remote --file=schema.sql",
+    "deploy": "wrangler deploy",
+    "test": "node --test",
+    "rotate-key": "pwsh -NoProfile -File scripts/rotate-key.ps1"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.2.3"
+  }
+}

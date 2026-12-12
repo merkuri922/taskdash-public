@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quick-add help · TaskDash</title>
+  <meta name="theme-color" content="#f7f5fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17151c" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css?v=7">
+  <style>
+    .help h2 { font-size: 1rem; margin: 28px 0 6px; }
+    .help p { margin: 6px 0 10px; }
+    .help code { background: var(--chip); border-radius: 6px; padding: 1px 6px; font-size: .92em; white-space: nowrap; }
+    .help table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: .92rem; }
+    .help th, .help td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+    .help th { border-top: 0; color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
+    .help td:first-child { width: 34%; }
+    .help .note { color: var(--muted); font-size: .88rem; }
+    .help .box { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; margin: 10px 0 4px; }
+    .help .box ul { margin: 6px 0 0; padding-left: 20px; }
+    /* Draft markers: a .box listing planned changes and .flag badges (Changed / New) on rows not built yet. */
+    .help .flag { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border-radius: 999px; padding: 0 7px; margin-left: 4px; background: var(--warn-soft); color: var(--warn); vertical-align: 1px; }
+    /* Screenshots: side by side when there's room, stacked on a phone. */
+    .help .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 12px 0; }
+    .help figure { margin: 0; }
+    .help figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
+    .help figcaption { color: var(--muted); font-size: .82rem; margin-top: 6px; }
+    @media (max-width: 480px) {
+      .help table, .help tbody, .help tr, .help td { display: block; width: 100% !important; }
+      .help thead { display: none; }
+      .help tr { border-top: 1px solid var(--line); padding: 6px 0; }
+      .help tr:first-child { border-top: 0; }
+      .help td { border: 0; padding: 2px 12px; }
+    }
+  </style>
+</head>
+<body>
+<main class="help">
+  <header class="top">
+    <a class="icon-btn" href="/">‹ Back</a>
+    <h1>Quick-add help</h1>
+  </header>
+
+  <p>Type a task in the box at the top of the <em>Inbox</em> page (📥 on <em>Do next</em>), or tell Siri. TaskDash
+  pulls the details below out of what you type, and whatever is left becomes the title. The line under the box
+  shows what it understood before you press Enter. Details can go anywhere and in any order: <code>Renew tags by 11/30 !</code> and
+  <code>! Renew tags by 11/30</code> are the same task.</p>
+
+  <p><strong>A task happens once unless you say it repeats.</strong> Only <code>every …</code> and
+  <code>daily</code> / <code>weekly</code> / <code>monthly</code> / <code>yearly</code> make a task repeat.</p>
+
+  <h2>When</h2>
+  <table>
+    <thead><tr><th>Type</th><th>What it does</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><em>a date</em></td><td>Pressing from that date: it moves up your list from then on.</td><td><code>Call dentist fri</code></td></tr>
+      <tr><td><code>by</code> <em>date</em><br><code>due</code> <em>date</em></td><td>Deadline: something real happens if it's missed. Outranks almost everything as it gets close. <code>due</code> means the same as <code>by</code>.</td><td><code>Renew tags by 11/30</code><br><code>Submit car registration due 11/15</code></td></tr>
+      <tr><td><code>after</code> <em>date</em></td><td>Hidden until that date.</td><td><code>Sort photos after dec 1</code></td></tr>
+      <tr><td><code>at</code> <em>time</em></td><td>A reminder on your devices at that time, on the task's date (today if it has none).</td><td><code>Call dentist fri at 12:30pm</code></td></tr>
+      <tr><td><em>time</em><code>-</code><em>time</em></td><td>Doable hours: it only shows during those hours. Before them it waits in <em>Later today</em>; after them it comes back the next day. It never lapses.</td><td><code>Vacuum office 9am-8pm</code></td></tr>
+    </tbody>
+  </table>
+  <p class="note">No dates at all is fine: the task just floats in your list and slowly rises as it ages.</p>
+
+  <h2>Dates and times</h2>
+  <table>
+    <thead><tr><th>Type</th><th>Means</th></tr></thead>
+    <tbody>
+      <tr><td><code>today</code> <code>tod</code></td><td>Today</td></tr>
+      <tr><td><code>tomorrow</code> <code>tmr</code> <code>tmrw</code></td><td>Tomorrow</td></tr>
+      <tr><td><code>fri</code> <code>friday</code> <code>next fri</code></td><td>The next Friday after today (both mean the same)</td></tr>
+      <tr><td><code>in 3 days</code> <code>in 2 weeks</code> <code>in 1 month</code></td><td>Counted from today</td></tr>
+      <tr><td><code>11/30</code> <code>nov 30</code> <code>30 nov</code> <code>11/30/27</code> <code>2026-11-30</code></td><td>That date; without a year, the next time it comes round</td></tr>
+      <tr><td><code>3pm</code> <code>3:30pm</code> <code>15:30</code></td><td>Times (after <code>at</code>, or in a range)</td></tr>
+      <tr><td><code>9-11pm</code> <code>9pm-11pm</code> <code>from 8:30 to 10pm</code> <code>between 9 and 11pm</code></td><td>A time range. Needs an am/pm or a <code>:MM</code> somewhere, so <code>Meet 2-3 people</code> stays a title. A side without am/pm takes the other side's (<code>11-1pm</code> = 11 AM to 1 PM). An end earlier than the start runs past midnight (<code>10pm-1am</code>).</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Repeats</h2>
+  <table>
+    <thead><tr><th>Type</th><th>What it does</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><code>every day</code> <code>every week</code> <code>every month</code> <code>every year</code></td><td>Repeats on a fixed schedule, starting today. Ticking it off moves it to the next one.</td><td><code>Pay rent every month</code></td></tr>
+      <tr><td><code>daily</code> <code>weekly</code> <code>monthly</code> <code>yearly</code></td><td>Same as <code>every day</code> etc.</td><td><code>Take vitamins daily</code></td></tr>
+      <tr><td><code>every 2 weeks</code> <code>every 3 months</code></td><td>Every N days/weeks/months/years.</td><td><code>Change filter every 3 months</code></td></tr>
+      <tr><td><code>every</code> <em>weekday name</em></td><td>Weekly on that day, starting with the next one (today counts).</td><td><code>Trash out every wednesday</code></td></tr>
+      <tr><td><code>every sun-thu</code> <code>every mon, wed and fri</code> <code>every weekday</code> <code>every weekend</code></td><td>Only on those days of the week.</td><td><code>Gym every mon, wed and fri</code></td></tr>
+      <tr><td><code>every 7-21 days</code></td><td>Flexible chore: counted from when you last did it. Shows up after 7 days, pressing after 21. In between it climbs your list as it gets closer to day 21, so a 7–14 day chore gets pushy sooner than a 7–21 day one.</td><td><code>Water plants every 7-21 days</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Routines and doable hours</h2>
+  <p>A time range means different things depending on whether the task repeats:</p>
+  <table>
+    <thead><tr><th>Type</th><th>What it does</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><em>repeat</em> + <em>time range</em></td><td>Use-it-or-lose-it routine. It reminds you when the window opens and sits at the top of <em>Do next</em> until it closes. Before that it's in <em>Later today</em>, where you can tick it off early. When the window closes it quietly lapses, done or not, and the next one takes its place.</td><td><code>Turn down heat every day 9-11pm</code><br><code>Pick out clothes every sun-thu 8-10pm</code></td></tr>
+      <tr><td><em>chore</em> + <em>time range</em></td><td>Doable hours for a chore: it only shows during those hours, and is never skipped.</td><td><code>Vacuum office every 7-21 days 9am-8pm</code></td></tr>
+      <tr><td><em>one-off</em> + <em>time range</em></td><td>Doable hours: only shows during those hours, every day until it's done.</td><td><code>Return library books 10am-6pm</code><br><code>Call the school fri 3-5pm</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Tags, importance and length</h2>
+  <table>
+    <thead><tr><th>Type</th><th>What it does</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><code>!!</code></td><td>Most important: health, money or something else that really matters is at stake. See <a href="#importance">How important is it?</a></td><td><code>Refill prescription !!</code></td></tr>
+      <tr><td><code>!</code></td><td>Important: skipping it has consequences, just not dire ones. See <a href="#importance">How important is it?</a></td><td><code>Renew tags by 11/30 !</code></td></tr>
+      <tr><td><code>!fun</code> <code>#fun</code> <code>#want</code></td><td>A "want", not a must: low pressure, rises on Fridays and late evenings. The opposite end from <code>!</code>, so a task is one or the other.</td><td><code>Sort photos #fun</code></td></tr>
+      <tr><td><code>#optional</code> <code>#opt</code></td><td>A gentle nudge: it's in your list when it's due, but it's never pressing. It doesn't count toward the app badge, and it doesn't climb your list for being overdue or left undone. It ranks like a task with no date. Ticking it off still makes it disappear until the next one. A deadline (<code>by</code>) still counts.</td><td><code>Work on side project daily #fun #optional</code></td></tr>
+      <tr><td><code>10m</code> <code>1h</code> <code>90min</code></td><td>How long it takes. Shown on the task, and Claude uses it when you ask for something quick.</td><td><code>Water plants 5m</code></td></tr>
+      <tr><td><code>#low</code></td><td>Low energy: good for tired moments and late evenings.</td><td><code>Fold laundry #low</code></td></tr>
+      <tr><td><code>#bh</code></td><td>Business hours: needs offices open. Sits in <em>Not now</em> outside them (on weeknights it still shows once a date makes it pressing; on weekends it always waits), and rises at lunchtime Mon–Thu.</td><td><code>Call dentist #bh</code></td></tr>
+      <tr><td><code>#evening</code></td><td>Better in the evening: up after 5 PM, down before. (To hide it outside certain hours instead, use a time range.)</td><td><code>Go over letter with Robin #evening</code></td></tr>
+      <tr><td><code>#alone</code></td><td>Needs alone time.</td><td><code>Wrap presents #alone</code></td></tr>
+      <tr><td><code>#waiting</code></td><td>Waiting on someone: moves to <em>Waiting on others</em>.</td><td><code>Refund from airline #waiting</code></td></tr>
+      <tr><td><code>#partner</code> or your partner's name</td><td>Ask your partner about it. The tag shows as <em>Ask</em> and the name set on the Settings page (⚙️ at the bottom of Do next), and that name works as a tag too.</td><td><code>Weekend plans #partner</code></td></tr>
+      <tr><td><code>#claude</code></td><td>Something Claude can help with.</td><td><code>Plan trip #claude</code></td></tr>
+      <tr><td><code>#shop</code></td><td>Something to buy. With two or more, Do next shows one stacked <em>Shopping</em> card (ranked by its most urgent item) instead; tap it for the whole list and a link to your maybe-buy list, if one is set on the Settings page.</td><td><code>Buy batteries #shop</code></td></tr>
+      <tr><td><code>#call</code> <code>#phone</code></td><td>A phone call. Calls are hard, so your critter gets double XP for them. A title that starts with <em>Call</em> or <em>Phone</em> counts as a call without the tag.</td><td><code>Ask insurance about the claim #call</code></td></tr>
+    </tbody>
+  </table>
+  <p class="note"><code>@</code> works the same as <code>#</code>, and the full names work too
+  (<code>#low_energy</code>, <code>#business_hours</code>, <code>#alone_time</code>, <code>#ask_partner</code>, <code>#shopping</code>).</p>
+
+  <h2 id="importance">How important is it?</h2>
+  <p>Ask yourself what happens if it doesn't get done. Most tasks are Normal, which is what you get if you
+  type nothing, so you only pick a level when a task stands out.</p>
+  <table>
+    <thead><tr><th>Level</th><th>Pick it when</th><th>For instance</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Most important</strong> <code>!!</code></td><td>Health, money or something else that really matters suffers if it slips.</td><td>Medication refills, bills, the car registration</td></tr>
+      <tr><td><strong>Important</strong> <code>!</code></td><td>There's a consequence, but not a dire one.</td><td>Plants wilting, a library fine, a friend left waiting</td></tr>
+      <tr><td><strong>Normal</strong></td><td>Little or no consequence: it's just nicer once it's done.</td><td>Tidying the desk, sorting a drawer</td></tr>
+      <tr><td><strong>Want / fun</strong> <code>#fun</code></td><td>No consequence, but you want to do it.</td><td>A hobby project, a game, a new recipe</td></tr>
+    </tbody>
+  </table>
+  <p>How it shows on <em>Do next</em>:</p>
+  <ul>
+    <li><strong>Most important</strong> counts as pressing as soon as it's ready (its date comes, or a chore's "show after" days pass): it gets the red edge, counts toward the app badge, and climbs fast.</li>
+    <li><strong>Important</strong> outranks Normal tasks in the same spot, and climbs faster once it's ready. An Important chore usually reaches <em>Do next</em> within a day or two of showing up.</li>
+    <li><strong>Normal</strong> works like it does now.</li>
+    <li><strong>Want / fun</strong> stays low pressure: it rises on Fridays and late evenings.</li>
+  </ul>
+  <p class="note">A deadline (<code>by</code>) is still the strongest signal: use it when there's a real date
+  something happens. Importance is for "how bad is it if this slides".</p>
+
+  <h2>Keeping words in the title</h2>
+  <table>
+    <thead><tr><th>Type</th><th>What it does</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><code>"</code>…<code>"</code></td><td>Anything in quotes goes into the title as typed, even words that look like dates, tags or times. The quotes themselves are dropped. The curly quotes your iPhone types work too.</td><td><code>"Plan Friday fun night" tmr</code><br><code>Read "Daily Stoic" #low</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Putting it together</h2>
+  <table>
+    <thead><tr><th>You type</th><th>You get</th></tr></thead>
+    <tbody>
+      <tr><td><code>Call dentist fri at 12:30pm #bh 10m</code></td><td>One-off, pressing from Friday, reminder Friday 12:30 PM, business hours, 10 minutes</td></tr>
+      <tr><td><code>Renew tags by 11/30 !</code></td><td>One-off, important, deadline Nov 30</td></tr>
+      <tr><td><code>Vacuum office every 7-21 days 9am-8pm</code></td><td>Chore every 7–21 days, only shown 9 AM–8 PM</td></tr>
+      <tr><td><code>Charge watch daily 9-11pm</code></td><td>Daily routine 9–11 PM that lapses if missed</td></tr>
+      <tr><td><code>Gym every mon, wed and fri from 6:30 to 8am</code></td><td>Routine Mon/Wed/Fri, 6:30–8 AM</td></tr>
+      <tr><td><code>Sort photos after dec 1 !fun</code></td><td>Hidden until Dec 1, then a low-pressure want</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Good to know</h2>
+  <p>If a word you meant as part of the title gets picked up as a detail (say, a title that ends in
+  "friday"), put that part in quotes, or fix it afterwards: tap the task to edit its title and dates.
+  The line under the box shows what it understood before you press Enter. Anything quick-add can't express
+  can be set in the edit form too.</p>
+  <p>What you add waits in the inbox until you sort it (tap it to give it a schedule). To skip the inbox, use
+  <em>＋ New</em> on the <em>All tasks</em> page.</p>
+
+  <h2>Snooze: come back to it later</h2>
+  <p>Tap a task on <em>Do next</em> for its menu. Snooze hides it and brings it back at the time you pick:
+  1 hour, 3 hours, After work (Mon–Thu), Tomorrow, Next week, or <strong>Pick a day…</strong>, which
+  brings it back that morning. Use that for "I'll look at this on Friday".</p>
+  <div class="shots"><figure><img src="/help-img/snooze.webp" alt="Pick a day… in the tap menu" loading="lazy"><figcaption>Pick a day… in the tap menu</figcaption></figure></div>
+  <p><strong>Shopping card</strong>: the shopping list (tap the Shopping card) gets a <em>Look at these
+  on…</em> button. It snoozes every item on the list to the day you pick, so the card stops taking a spot on
+  <em>Do next</em> until then. Something you add to the list afterwards shows up as usual.</p>
+  <div class="shots"><figure><img src="/help-img/shopping.webp" alt="Snoozing the whole shopping list" loading="lazy"><figcaption>Snoozing the whole shopping list</figcaption></figure></div>
+
+  <h2>Notes in the tap menu</h2>
+  <p>Tapping a task shows its notes under the title. Short notes show whole. Long ones show about 9 lines,
+  fading out, with <em>Show all notes ▾</em> under them; the whole menu scrolls then, never a little box
+  inside it.</p>
+  <ul>
+    <li>Every link in the notes also gets a button under them (<em>🔗 Google Form</em>, <em>🔗 Gmail</em>), so
+    it's there even when the notes are long.</li>
+    <li>In the text, a long web address shows as its site name (<em>Gmail ↗</em>) instead of the full
+    address. A link written as <code>[Sign-up sheet](https://…)</code> keeps its own words.</li>
+    <li>In <em>Edit…</em>, the Notes box grows with what's in it.</li>
+  </ul>
+  <div class="shots">
+    <figure><img src="/help-img/notes-after-short.webp" alt="Short notes with two link buttons under them" loading="lazy"><figcaption>Short notes: all shown, links as buttons</figcaption></figure>
+    <figure><img src="/help-img/notes-after-long.webp" alt="Long notes cut off with Show all notes" loading="lazy"><figcaption>Long notes: Show all notes, link buttons still there</figcaption></figure>
+    <figure><img src="/help-img/notes-after-long-open.webp" alt="Long notes after Show all notes" loading="lazy"><figcaption>After Show all notes</figcaption></figure>
+    <figure><img src="/help-img/notes-after-edit.webp" alt="The Notes box in Edit, taller" loading="lazy"><figcaption>Edit…: the Notes box fits the notes</figcaption></figure>
+  </div>
+
+  <h2 id="search">Search</h2>
+  <p>The box at the top of <em>Do next</em> searches your tasks. Start typing and the list underneath turns into
+  what matches; clear the box (×) and <em>Do next</em> is back.</p>
+  <ul>
+    <li>It looks in titles and notes. Every word you type has to be there, in any order, so
+    <code>dentist call</code> finds <em>Call dentist about cleaning</em>.</li>
+    <li>Active tasks and inbox items come first, then <em>Done and archived</em> ones.</li>
+    <li>Tap a match for the same menu as on <em>Do next</em> (Done, Snooze, Edit…, notes), even when it isn't on
+    <em>Do next</em> right now. A routine item opens its routine, and a done or archived one opens <em>Edit</em>.
+    The circle ticks it off.</li>
+    <li>The search stays while you tick things off or edit them. Come back to the app after a while and it's
+    cleared, so you land on <em>Do next</em>.</li>
+    <li>Tapping the empty box shows where adding went (📥 <em>Inbox</em>), and links to <em>All tasks</em> and
+    <em>Routines</em>, which used to sit behind 🔍.</li>
+  </ul>
+  <p class="note">The filter row (All, Pressing, Low energy, …) was taken off the home screen on Nov 25; the
+  filters only read what's already on your tasks, so the row can come back if you miss it. The add box can
+  come back the same way. Screenshots use made-up tasks.</p>
+  <div class="shots">
+    <figure><img src="/help-img/search-box.webp" alt="Tapping the box: what it searches, and where adding went" loading="lazy"><figcaption>Tapping the box: what it searches, and where adding went</figcaption></figure>
+    <figure><img src="/help-img/search-results.webp" alt="Typing dentist: matches from tasks, inbox and notes, then done" loading="lazy"><figcaption>"dentist": tasks, inbox, a match in notes, then done</figcaption></figure>
+    <figure><img src="/help-img/search-menu.webp" alt="Tapping a match opens its menu" loading="lazy"><figcaption>Tapping a match opens its menu</figcaption></figure>
+  </div>
+
+  <h2>Christmas countdown</h2>
+  <p>While the countdown is on, <strong>My bedtime</strong> has an item, <em>Change the sign to 26 days</em>.
+  The number is the days left minus one, because the sign is for tomorrow: on Nov 28 there are 27 days left,
+  so it says 26. It changes by itself each day. Dec 23 says <em>1 day</em> and Christmas Eve says
+  <em>0 days</em>, the last night it shows. On Christmas Day it's gone and the countdown turns itself off.</p>
+  <ul>
+    <li>It works like the other bedtime items: tick it, untick it, move it with <em>Reorder</em>, 2 XP. If you
+    skip a night it just moves on to the next one.</li>
+    <li>The line at the bottom of the home screen says <em>🎄 27 days until Christmas</em>. Its <em>Turn
+    off</em> takes the item off your bedtime list; <em>Turn on</em> (offered in the 55 days before Christmas)
+    brings it back.</li>
+    <li>There's no notification for it.</li>
+  </ul>
+  <p class="note">Screenshots use made-up tasks.</p>
+  <div class="shots">
+    <figure><img src="/help-img/countdown-bedtime.webp" alt="The sign item in My bedtime" loading="lazy"><figcaption>The sign item in My bedtime</figcaption></figure>
+    <figure><img src="/help-img/countdown-home.webp" alt="The days-left line stays at the bottom of the home screen" loading="lazy"><figcaption>The days-left line stays at the bottom of the home screen</figcaption></figure>
+  </div>
+
+  <h2>Task details</h2>
+  <p>Opening a task shows only what most tasks use:</p>
+  <ul>
+    <li>Title</li>
+    <li>One-off / Fixed schedule / Flexible chore, with its dates or days</li>
+    <li>Importance, with a one-line reminder of the guide above</li>
+    <li>Notes</li>
+  </ul>
+  <p>Everything else sits under <strong>More options</strong>, closed by default: tags, minutes, deadline,
+  hide until, reminder, doable hours, wait for, routine and season. A field that's already filled in stays in view
+  above it, so nothing set on a task is ever hidden.</p>
+  <div class="shots">
+    <figure><img src="/help-img/details.webp" alt="A chore with minutes set, so Minutes stays in view" loading="lazy"><figcaption>A chore with minutes set, so Minutes stays in view</figcaption></figure>
+    <figure><img src="/help-img/details-more.webp" alt="The same task with More options open" loading="lazy"><figcaption>The same task with More options open</figcaption></figure>
+  </div>
+</main>
+</body>
+</html>

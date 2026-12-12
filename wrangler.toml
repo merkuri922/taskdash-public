@@ -1,0 +1,30 @@
+name = "taskdash"
+main = "src/worker.js"
+compatibility_date = "2026-10-01"
+# Required by the OAuth library for SSRF-safe fetches of Client ID Metadata Documents.
+compatibility_flags = ["global_fetch_strictly_public"]
+workers_dev = true      # https://taskdash.<your-subdomain>.workers.dev
+preview_urls = false
+
+[vars]
+TZ = "America/New_York"
+# VAPID "sub" claim: who push services contact about this sender. VAPID_KEY (secret) holds the key pair.
+PUSH_SUBJECT = "https://taskdash.<your-subdomain>.workers.dev"
+
+[triggers]
+crons = ["* * * * *"]   # send due reminders
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/mcp", "/mcp/*", "/authorize", "/oauth/*", "/.well-known/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "taskdash"
+database_id = "<your-d1-database-id>"   # from `wrangler d1 create taskdash`
+
+# OAuth clients, grants and tokens for the Claude connector (stored hashed by the library).
+[[kv_namespaces]]
+binding = "OAUTH_KV"
+id = "<your-kv-namespace-id>"   # from `wrangler kv namespace create OAUTH_KV`

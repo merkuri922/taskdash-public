@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Leftovers help · TaskDash</title>
+  <meta name="theme-color" content="#f7f5fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17151c" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=7">
+  <style>
+    .help h2 { font-size: 1rem; margin: 28px 0 6px; }
+    .help p { margin: 6px 0 10px; }
+    .help code { background: var(--chip); border-radius: 6px; padding: 1px 6px; font-size: .92em; white-space: nowrap; }
+    .help table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: .92rem; }
+    .help th, .help td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+    .help th { border-top: 0; color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
+    .help td:first-child { width: 34%; }
+    .help .note { color: var(--muted); font-size: .88rem; }
+    .help .box { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; margin: 10px 0 4px; }
+    .help .box ul { margin: 6px 0 0; padding-left: 20px; }
+    .help ul.plain { padding-left: 20px; margin: 6px 0 10px; }
+    .help ul.plain li { margin: 4px 0; }
+    .help .flag { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border-radius: 999px; padding: 0 7px; margin-left: 4px; background: var(--warn-soft); color: var(--warn); vertical-align: 1px; }
+    @media (max-width: 480px) {
+      .help table, .help tbody, .help tr, .help td { display: block; width: 100% !important; }
+      .help thead { display: none; }
+      .help tr { border-top: 1px solid var(--line); padding: 6px 0; }
+      .help tr:first-child { border-top: 0; }
+      .help td { border: 0; padding: 2px 12px; }
+    }
+  </style>
+</head>
+<body>
+<main class="help">
+  <header class="top">
+    <a class="icon-btn" href="https://github.com/merkuri922/taskdash-public#readme">‹ README</a>
+    <h1>Leftovers help</h1>
+  </header>
+
+  <p>The leftovers page is a list of what's in the fridge, oldest first. It's separate from your tasks: the
+  quick-add here only understands leftovers and dates, none of the task syntax (<code>every</code>,
+  <code>#tags</code>, <code>!</code> and so on). Open it from the <em>Leftovers</em> button at the top of the
+  dashboard, or by tapping a lunch or dinner card.</p>
+
+  <h2>The list</h2>
+  <ul class="plain">
+    <li>Each leftover shows its name and age: <em>added today</em>, <em>1 day old (Sat)</em>, <em>5 days old (Tue)</em>.</li>
+    <li>From 8 days old, it's marked <em>probably throw out</em>.</li>
+    <li><strong>Gone</strong> takes it off the list, whether you ate it or threw it out. It shows an Undo
+    for a few seconds in case you tapped the wrong one.</li>
+    <li>Tap a leftover's name to fix its name or date.</li>
+    <li>There are no portions. A leftover is either there or it isn't, so if you eat some and there's more
+    left, leave it on the list.</li>
+  </ul>
+
+  <h2>Adding leftovers</h2>
+  <p>Type what it is in the box at the top of the page, with an optional day it was made. Without a day it
+  counts as today. The line under the box shows what it understood before you press Enter.</p>
+  <table>
+    <thead><tr><th>You type</th><th>You get</th></tr></thead>
+    <tbody>
+      <tr><td><code>Chili</code></td><td>Chili, from today</td></tr>
+      <tr><td><code>Hot dogs fri</code><br><code>Hot dogs from Friday</code></td><td>Hot dogs, from the most recent Friday</td></tr>
+      <tr><td><code>Pasta last night</code></td><td>Pasta, from yesterday</td></tr>
+      <tr><td><code>Rice 3 days ago</code></td><td>Rice, from 3 days ago</td></tr>
+      <tr><td><code>Soup 11/5</code></td><td>Soup, from Nov 5</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Dates</h2>
+  <p>Leftovers are always from the past (or today), so every date here looks <em>back</em>, unlike task dates,
+  which look ahead.</p>
+  <table>
+    <thead><tr><th>Type</th><th>Means</th></tr></thead>
+    <tbody>
+      <tr><td><em>nothing</em> <code>today</code> <code>tonight</code></td><td>Today</td></tr>
+      <tr><td><code>yesterday</code> <code>yest</code> <code>last night</code></td><td>Yesterday</td></tr>
+      <tr><td><code>fri</code> <code>friday</code> <code>last fri</code></td><td>The most recent Friday. On a Friday, that's today.</td></tr>
+      <tr><td><code>2 days ago</code> <code>a week ago</code></td><td>Counted back from today</td></tr>
+      <tr><td><code>11/5</code> <code>nov 5</code> <code>5 nov</code></td><td>That date. Without a year, the most recent one, so in January <code>12/30</code> means last December.</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><code>from</code> and <code>on</code> before a date are optional: <code>Hot dogs from fri</code>,
+  <code>Hot dogs on fri</code> and <code>Hot dogs fri</code> are the same. A date has to be at the end, so a
+  name like <em>Friday night pizza</em> stays a name.</p>
+
+  <h2>On the dashboard</h2>
+  <table>
+    <thead><tr><th>When</th><th>What shows</th></tr></thead>
+    <tbody>
+      <tr><td>Lunchtime, 11 AM–2 PM, every day</td><td>A card at the top of <em>Do next</em> with the oldest leftover:
+        <em>Chicken tacos · 5 days old (Tue) · +1 more</em>, or <em>No leftovers</em> when the fridge is empty.</td></tr>
+      <tr><td>Dinnertime, 5–7 PM, every day</td><td>A card asking <em>What did you have for dinner?</em> If you add or
+        remove a leftover after 5 PM, it goes away for the night by itself.</td></tr>
+    </tbody>
+  </table>
+  <p>Tap either card to open the leftovers page. The <strong>×</strong> on a card hides it until the next lunch
+  or dinner without changing anything. These cards aren't tasks: they don't give XP, don't count toward the app
+  badge, and never send notifications.</p>
+
+  <h2>Old leftovers</h2>
+  <p>When a leftover turns 8 days old, a 2-minute, low-energy task appears in your list:
+  <em>Throw out chicken tacos (8 days old)</em>.</p>
+  <ul class="plain">
+    <li><strong>Tick it</strong> when you've thrown it out, or checked and it's already gone. That also takes
+    it off the leftovers list.</li>
+    <li><strong>Snooze it</strong> if it's still in the fridge and you're keeping it for now. It stays on the
+    leftovers list and the task comes back when the snooze ends.</li>
+    <li>Tapping <strong>Gone</strong> on the leftovers page ticks the task off too, so you can deal with it
+    from either place.</li>
+  </ul>
+
+  <h2>Critter XP</h2>
+  <p>Keeping the list up to date feeds your critter a little:</p>
+  <ul class="plain">
+    <li><strong>2 XP</strong> for each leftover you add.</li>
+    <li><strong>2 XP</strong> for each one that's gone, whether you tap <strong>Gone</strong> or tick the
+    throw-out task. It never counts twice.</li>
+    <li>Undo takes the XP back. Fixing a name or date gives none.</li>
+  </ul>
+
+  <h2>Claude</h2>
+  <p>Claude can read and change the list through the TaskDash connector, for example "we have leftover lasagna
+  from Sunday" or "the tacos are gone". It gives the same XP as doing it yourself.</p>
+</main>
+</body>
+</html>

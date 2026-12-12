@@ -1,0 +1,333 @@
+:root {
+  /* Purple theme to match the app icon (#6a4c9c). --fun is green so fun cards stay distinct from the purple. */
+  --bg: #f7f5fa;
+  --surface: #ffffff;
+  --text: #1e1c24;
+  --muted: #6d6879;
+  --line: #e6e1ee;
+  --accent: #6a4c9c;
+  --accent-soft: #ede6f7;
+  --warn: #b5482f;
+  --warn-soft: #f8e6e1;
+  --chip: #efebf4;
+  --fun: #2f6f62;
+  --radius: 14px;
+  /* How much purple shows. For a subtler look set these to
+     var(--text), var(--muted), var(--muted), and drop the @supports block below (card edges). */
+  --title: var(--accent);
+  --heading: var(--accent);
+  --tick: var(--accent);
+  --card-edge: var(--line); /* purple-tinted below where color-mix() is supported (Safari 16.2+) */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17151c;
+    --surface: #221f29;
+    --text: #ece9f2;
+    --muted: #9e98ab;
+    --line: #332e3c;
+    --accent: #b79be6;
+    --accent-soft: #2f2640;
+    --warn: #f08a70;
+    --warn-soft: #3a2420;
+    --chip: #2c2834;
+    --fun: #7cc4b2;
+    color-scheme: dark;
+  }
+}
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  :root { --card-edge: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+}
+/* `hidden` must beat display rules like .card { display: flex } (search hides cards this way). */
+[hidden] { display: none !important; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 32px);
+}
+/* iPhone home-screen app: iOS blurs a band just below the status bar, and its safe-area inset can
+   read 0 there (padding based on the inset changed nothing on the iPhone). Measured from
+   screenshots, text is fully sharp from ~82pt down and the header's text tops sit ~2.5pt below
+   its top, so 18px extra puts the text just below the blur. Only the home-screen app on iOS
+   (-webkit-touch-callout matches iOS Safari alone); Windows and desktop browsers keep 12px. */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) {
+    main { padding-top: calc(env(safe-area-inset-top) + 30px); }
+  }
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--accent); }
+
+/* Header */
+.top { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.top h1 { color: var(--title); font-size: 1.05rem; font-weight: 600; margin: 0; flex: 1; }
+.top h1 small { display: block; color: var(--muted); font-weight: 400; font-size: .85rem; }
+.icon-btn {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+  padding: 6px 12px; min-height: 36px; cursor: pointer; white-space: nowrap; text-decoration: none; color: var(--text);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+/* Do next's bar: words on wide screens; on a phone, icons and tighter buttons so the title and time keep their room. */
+.top.home h1 { min-width: 0; }
+.top.home h1, .top.home h1 small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top.home .ico { display: none; }
+@media (max-width: 520px) {
+  .top.home { gap: 6px; }
+  .top.home .icon-btn:not(.critter) { padding: 6px 10px; gap: 4px; }
+  .top.home .ico { display: inline; }
+  .top.home .lbl { display: none; }
+}
+.badge { background: var(--accent); color: var(--bg); border-radius: 999px; padding: 0 7px; font-size: .8rem; font-weight: 600; }
+
+/* Quick add */
+.quick { position: relative; margin-bottom: 10px; }
+.quick input {
+  width: 100%; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius);
+  padding: 12px 14px; outline: none;
+}
+.quick input:focus { border-color: var(--accent); }
+/* Search box on Do next: room on the right for its own × (Firefox has none for type=search). */
+.find input { padding-right: 44px; }
+.find input::-webkit-search-cancel-button { display: none; }
+.find .clear { position: absolute; right: 4px; top: 4px; width: 38px; height: 38px; border: 0; background: none; color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer; border-radius: 999px; }
+.preview a { color: inherit; }
+.preview { color: var(--muted); font-size: .8rem; margin: 4px 4px 0; min-height: 1.1em; }
+
+/* Chips */
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+/* With a mouse there's no swipe to scroll sideways, so let the chips wrap onto more rows instead. */
+@media (hover: hover) and (pointer: fine) { .chips { flex-wrap: wrap; overflow-x: visible; } }
+.chip {
+  border: 1px solid transparent; background: var(--chip); border-radius: 999px; padding: 6px 12px;
+  white-space: nowrap; cursor: pointer; font-size: .9rem;
+}
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+/* Sections and cards */
+h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--heading); margin: 18px 4px 8px; font-weight: 600; }
+.list { display: flex; flex-direction: column; gap: 8px; }
+.card {
+  display: flex; align-items: flex-start; gap: 12px; background: var(--surface); border: 1px solid var(--card-edge);
+  border-radius: var(--radius); padding: 12px; transition: opacity .25s, transform .25s;
+}
+.card.pressing { border-left: 4px solid var(--warn); }
+/* Want / fun (importance -1): dashed and see-through, set apart without competing. Pressing wins. */
+.card.fun:not(.pressing) { border: 1px dashed var(--fun); background: transparent; }
+.card.fun:not(.pressing) .check { border-color: var(--fun); border-style: dashed; }
+/* A ticked-off card stays in place (invisible) until the list reloads: it must not catch a second tap. */
+.card.gone { opacity: 0; transform: translateX(20px); pointer-events: none; }
+.check {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--tick);
+  background: transparent; cursor: pointer; margin-top: 1px;
+}
+.check:hover { border-color: color-mix(in srgb, var(--accent) 65%, var(--text)); background: var(--accent-soft); }
+.card.pressing .check { border-color: var(--warn); }
+.body { flex: 1; min-width: 0; cursor: pointer; background: none; border: 0; text-align: left; padding: 0; }
+.title { display: block; overflow-wrap: anywhere; }
+.meta { display: block; color: var(--muted); font-size: .82rem; margin-top: 2px; }
+.card.pressing .meta .why { color: var(--warn); }
+.tag { display: inline-block; background: var(--chip); border-radius: 6px; padding: 0 6px; margin-right: 4px; font-size: .75rem; }
+.empty { color: var(--muted); padding: 16px 4px; }
+/* Shopping group: a little pile of cards (two edges peeking out underneath). */
+.card.stack {
+  /* Each layer is a fill shadow over a slightly bigger edge shadow: 6px and 12px narrower, peeking out 6px and 11px below. */
+  --edge: color-mix(in srgb, var(--tick) 55%, transparent);
+  align-items: center; margin-bottom: 12px;
+  box-shadow:
+    0 11px 0 -7px var(--surface), 0 12px 0 -6px var(--edge),
+    0 22px 0 -13px var(--surface), 0 23px 0 -12px var(--edge);
+}
+.stack-icon { flex: none; width: 28px; text-align: center; font-size: 1.2rem; }
+.count { display: inline-block; background: var(--chip); border-radius: 999px; padding: 0 7px; font-size: .78rem; margin-left: 4px; vertical-align: 1px; }
+.maybe {
+  display: block; margin-top: 22px; padding: 14px; border: 1px dashed var(--fun); border-radius: var(--radius);
+  color: var(--text); text-decoration: none;
+}
+.maybe b { color: var(--fun); }
+.maybe small { display: block; color: var(--muted); font-size: .8rem; margin-top: 2px; }
+
+details { margin-top: 6px; }
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary h2::after { content: " ▸"; }
+details[open] > summary h2::after { content: " ▾"; }
+.small .card { padding: 9px 12px; }
+
+/* Sheet */
+dialog {
+  border: 0; border-radius: 18px 18px 0 0; padding: 8px 16px calc(env(safe-area-inset-bottom) + 16px);
+  width: 100%; max-width: 640px; margin: auto auto 0; background: var(--surface); color: var(--text);
+  max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgba(0,0,0,.35); }
+dialog h3 { margin: 10px 4px 12px; font-size: 1rem; }
+.sheet-btn {
+  display: block; width: 100%; text-align: left; padding: 14px 12px; border: 0; background: none;
+  border-top: 1px solid var(--line); cursor: pointer;
+}
+.sheet-btn.primary { color: var(--accent); font-weight: 600; }
+.sheet-notes {
+  margin: 0 4px 12px; padding: 10px 12px; background: var(--bg); border-radius: 10px; font-size: .92rem;
+  line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.sheet-notes a { white-space: nowrap; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+/* Long notes: about 9 lines, fading out, until "Show all notes". */
+.sheet-notes.clamped {
+  max-height: calc(9 * 1.45em + 20px); overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent);
+}
+.more-notes {
+  display: block; margin: -6px 4px 12px; padding: 6px 12px; border: 0; background: none; color: var(--accent);
+  font-weight: 600; font-size: .9rem; cursor: pointer;
+}
+.more-notes[hidden] { display: none; }
+.sheet-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 4px 12px; }
+.sheet-links a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: .92rem; text-decoration: none;
+}
+.sheet-snooze { border-top: 1px solid var(--line); padding: 10px 12px 12px; }
+.sheet-snooze .lbl { font-size: .8rem; color: var(--muted); margin-bottom: 8px; }
+.sheet-snooze .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.sheet-snooze button { border: 0; background: var(--chip); border-radius: 999px; padding: 8px 12px; font-size: .9rem; cursor: pointer; }
+.sheet-snooze button small { color: var(--muted); font-size: .78rem; margin-left: 4px; }
+
+/* Forms */
+form.edit, #timing { display: flex; flex-direction: column; gap: 14px; }
+label.f { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
+label.f input, label.f select, label.f textarea, #add-blocker {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 10px 12px; color: var(--text);
+  min-height: 44px; width: 100%;
+}
+form.edit textarea[name="notes"] { min-height: 5.5em; max-height: 60vh; resize: vertical; line-height: 1.4; }
+#blockers:not(:empty) { margin-bottom: 8px; }
+#add-blocker { margin-bottom: 8px; }
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; min-width: 0; }
+/* iOS Safari gives date/time inputs a native min width that ignores width:100% and overflows the column. */
+label.f input[type="date"], label.f input[type="datetime-local"], label.f input[type="time"] {
+  -webkit-appearance: none; appearance: none; min-width: 0; display: block; text-align: left;
+}
+/* A full date + time doesn't fit in half a phone screen: stack date rows there. */
+@media (max-width: 520px) {
+  .row:has(input[type="date"], input[type="datetime-local"]) { flex-direction: column; gap: 14px; }
+}
+.seg { display: flex; background: var(--chip); border-radius: 10px; padding: 3px; }
+.seg button { flex: 1; border: 0; background: none; padding: 8px; border-radius: 8px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.hint { font-size: .8rem; color: var(--muted); margin: -6px 2px 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 10px 16px; cursor: pointer; min-height: 44px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+.btn.danger { color: var(--warn); }
+.search { width: 100%; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+
+/* Toast */
+#toast {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 20px);
+  background: var(--text); color: var(--bg); border-radius: 12px; padding: 10px 14px; display: flex; gap: 14px;
+  align-items: center; box-shadow: 0 4px 16px rgba(0,0,0,.2); max-width: calc(100% - 32px); z-index: 10;
+}
+#toast[hidden] { display: none; }
+#toast button { background: none; border: 0; color: var(--accent-soft); font-weight: 700; cursor: pointer; }
+@media (prefers-color-scheme: dark) { #toast button { color: var(--accent); filter: brightness(.6); } }
+
+.login { margin-top: 20vh; display: flex; flex-direction: column; gap: 12px; }
+.login h1 { margin: 0; }
+.error { color: var(--warn); font-size: .9rem; }
+
+.foot { margin: 28px 4px 12px; font-size: .85rem; color: var(--muted); text-align: center; }
+.foot.countdown { margin-top: -4px; }
+.link { background: none; border: 0; padding: 4px 2px; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* Critter (rewards): an icon button in the header, a big view on tap. */
+.icon-btn.critter { flex-direction: column; justify-content: center; gap: 1px; padding: 2px 10px 4px; }
+.critter-art { flex: none; display: block; line-height: 0; }
+.critter .xpbar { width: 26px; height: 3px; }
+.xpbar { display: block; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 28%, transparent); overflow: hidden; }
+.xpbar > span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .6s; }
+.xpbar.big { height: 12px; margin: 10px 4px 0; }
+.bob svg { animation: bob 1.6s steps(1, end) infinite; }
+@keyframes bob { 0% { transform: translateY(0); } 50% { transform: translateY(-6%); } }
+@media (prefers-reduced-motion: reduce) { .bob svg { animation: none; } }
+dialog.critter-view { max-height: 92vh; overflow-y: auto; }
+.critter-big { display: flex; justify-content: center; margin: 12px 0 4px; line-height: 0; }
+dialog h3.critter-title { text-align: center; margin: 4px 0 0; font-size: 1.15rem; }
+.critter-title .link { text-decoration: none; font-size: 1rem; }
+.critter-note { text-align: center; color: var(--muted); font-size: .85rem; margin: 6px 4px 0; }
+.celebrate { text-align: center; font-size: 1.2rem; font-weight: 700; color: var(--accent); margin: 14px 0 0; }
+.critter-view h4 { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 20px 4px 6px; }
+.xp-list { list-style: none; margin: 0; padding: 0; font-size: .88rem; }
+.xp-list li { padding: 5px 4px; border-top: 1px solid var(--line); }
+.xp-list b { color: var(--accent); display: inline-block; min-width: 2.6em; }
+.xp-list span { color: var(--muted); font-size: .8rem; }
+.alumni { display: flex; flex-direction: column; gap: 8px; }
+.alum { display: flex; gap: 10px; align-items: center; font-size: .88rem; }
+.alum svg { flex: none; }
+.alum span { color: var(--muted); }
+.alum small { display: block; color: var(--muted); }
+.alum-stages { display: flex; gap: 2px; margin-top: 2px; line-height: 0; }
+.stages { display: flex; gap: 6px; overflow-x: auto; padding: 0 2px 4px; }
+.stage { flex: 1 0 64px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 10px; font-size: .78rem; line-height: 1.2; }
+.stage svg { flex: none; }
+.stage small { color: var(--muted); font-size: .72rem; min-height: 1em; }
+.stage.now { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+#toast small { display: block; font-size: .78rem; opacity: .75; }
+
+/* Lunch / dinner card on Do next (leftovers), and the leftovers page. */
+.card.meal { align-items: center; background: var(--accent-soft); border-color: var(--accent); margin-bottom: 8px; }
+.card.meal .title { font-weight: 600; }
+.dismiss { flex: none; background: none; border: 0; color: var(--muted); font-size: 1.2rem; line-height: 1; padding: 6px 8px; cursor: pointer; border-radius: 8px; }
+.dismiss:hover { color: var(--text); background: var(--chip); }
+.card.leftover { align-items: center; }
+/* 🔗 on a task card: opens the first link in its notes. */
+.link-btn { flex: none; align-self: center; text-decoration: none; font-size: 1.1rem; line-height: 1; padding: 8px; border-radius: 8px; }
+.link-btn:hover { background: var(--chip); }
+.gone-btn { flex: none; padding: 6px 12px; font-size: .88rem; }
+
+/* Routines (README "Routines"): checklist page, ticked items, reorder mode. */
+a.btn { color: var(--text); text-decoration: none; display: inline-flex; align-items: center; }
+a.card { color: inherit; text-decoration: none; align-items: center; }
+.card.ticked .title { text-decoration: line-through; color: var(--muted); }
+.card.ticked .check { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; line-height: 1; }
+/* A row flipped in place waits for the server before it takes another tap. */
+.card.busy { pointer-events: none; }
+.meta .from { color: var(--accent); }
+.routine-notes {
+  margin: 16px 0 0; padding: 12px 14px; border: 1px dashed var(--line); border-radius: var(--radius);
+  font-size: .9rem; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.card.reorder-row { align-items: center; }
+.handle { flex: none; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; padding: 6px 8px; color: var(--muted); font-size: 1.15rem; }
+.card.dragging { border-color: var(--accent); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.updown { flex: none; display: flex; gap: 4px; }
+.updown button { border: 0; background: var(--chip); border-radius: 8px; width: 34px; height: 34px; cursor: pointer; }
+
+/* Edit form: less-used fields sit under "More options" unless they have a value (help page "Task details"). */
+.adv-list { display: flex; flex-direction: column; gap: 14px; }
+.adv-list:empty { display: none; }
+details.more { margin: 0; }
+details.more > summary { color: var(--accent); font-size: .9rem; padding: 4px 2px; }
+details.more > summary span { color: var(--muted); }
+details.more > summary::before { content: "▸ "; }
+details.more[open] > summary::before { content: "▾ "; }
+details.more[open] > .adv-list { margin-top: 12px; }
+
+/* Snooze to a picked day, and the shopping list's "Look at these on…" */
+.btn.wide { width: 100%; margin-bottom: 12px; }
+.pick-day { display: flex; gap: 8px; align-items: flex-end; margin-top: 10px; }
+.pick-day[hidden] { display: none; }
+.pick-day label.f { flex: 1; }
+.pick-day input { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 9px 10px; font-size: 1rem; }
+.sheet-note { margin: 4px 14px 12px; color: var(--muted); font-size: .85rem; }
